@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahrdienst Rumpf - Barrierefreier Fahrdienst in Frankfurt seit 1999</title>
+    <meta name="description" content="Ihr barrierefreier Fahrdienst in Frankfurt am Main. Rollstuhltransport, Krankenfahrten, Seniorenfahrten - 24/7 erreichbar.">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Fahrdienst Rumpf Logo">
+            </a>
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="#start" class="nav-link active">Start</a></li>
+                    <li><a href="#leistungen" class="nav-link">Leistungen</a></li>
+                    <li><a href="#bestellen" class="nav-link">Bestellen</a></li>
+                    <li><a href="#einsatzgebiet" class="nav-link">Einsatzgebiet</a></li>
+                    <li><a href="#ueber-uns" class="nav-link">Über uns</a></li>
+                    <li><a href="#kontakt" class="nav-link">Kontakt</a></li>
+                </ul>
+                <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section with Slider -->
+    <section class="hero" id="start">
+        <div class="hero-slider" id="heroSlider">
+            <div class="hero-slide active" style="background-image: url('images/hero-0.jpg');">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-slide" style="background-image: url('images/hero-1.jpg');">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-slide" style="background-image: url('images/hero-2.jpg');">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-slide" style="background-image: url('images/hero-3.jpg');">
+                <div class="hero-overlay"></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="container">
+                <h1 class="hero-title">Ihr zuverlässiger Fahrdienst in Frankfurt</h1>
+                <p class="hero-subtitle">24/7 erreichbar · Barrierefrei · Komfortabel</p>
+                <div class="hero-buttons">
+                    <a href="#bestellen" class="btn btn-primary btn-large">
+                        <i class="fas fa-car"></i> Jetzt Fahrt buchen
+                    </a>
+                </div>
+                <div class="app-badges">
+                    <a href="#" class="app-badge">
+                        <i class="fab fa-google-play"></i>
+                        <span>Google Play</span>
+                    </a>
+                    <a href="#" class="app-badge">
+                        <i class="fab fa-apple"></i>
+                        <span>App Store</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="container stats-container">
+                <div class="stat-item">
+                    <span class="stat-number">25+</span>
+                    <span class="stat-label">Jahre Erfahrung</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50.000+</span>
+                    <span class="stat-label">Fahrten jährlich</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">99%</span>
+                    <span class="stat-label">Zufriedenheit</span>
+                </div>
+            </div>
+        </div>
+        <div class="slider-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+            <span class="dot" data-slide="3"></span>
+        </div>
+    </section>
+
+    <!-- Leistungen Section -->
+    <section class="leistungen" id="leistungen">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Unsere Leistungen</h2>
+                <p class="section-subtitle">Professioneller Service für Ihre Mobilität</p>
+            </div>
+            <div class="leistungen-grid">
+                <div class="leistung-card">
+                    <div class="leistung-icon">
+                        <i class="fas fa-wheelchair"></i>
+                    </div>
+                    <h3 class="leistung-title">Rollstuhlfahrten</h3>
+                    <p class="leistung-text">Buchen Sie Ihr Rollstuhltaxi. Wir rechnen bequem mit der Stadt Frankfurt, Ihren Krankenkassen, Rentenversicherungen und weiteren Trägern ab. Der Service bleibt für Sie komplett kostenfrei.</p>
+                </div>
+                <div class="leistung-card">
+                    <div class="leistung-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="leistung-title">Serienfahrten</h3>
+                    <p class="leistung-text">Sie haben täglich oder wöchentlich wiederkehrende Strecken? Verlassen Sie sich auf unsere komfortablen Serienfahrten zu Behandlungsterminen, zur Arbeit, Schule oder Physiotherapie.</p>
+                </div>
+                <div class="leistung-card">
+                    <div class="leistung-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3 class="leistung-title">Ausflugsfahrten</h3>
+                    <p class="leistung-text">Für Familien, Seniorenheime oder Touristen bieten wir Ausflugsfahrten mit Führung an. Wir begleiten Sie sicher zu Events, Konzerten, Museumsbesuchen oder Fußballspielen.</p>
+                </div>
+                <div class="leistung-card">
+                    <div class="leistung-icon">
+                        <i class="fas fa-stairs"></i>
+                    </div>
+                    <h3 class="leistung-title">Treppensteighilfen</h3>
+                    <p class="leistung-text">Unser Aufzugsersatzdienst: Wenn der Aufzug ausfällt, benötigen Sie schnelle Hilfe. Unsere Treppensteighilfen sind immer im Transporter dabei - zeitlich flexibel und schnell.</p>
+                </div>
+                <div class="leistung-card">
+                    <div class="leistung-icon">
+                        <i class="fas fa-hospital-user"></i>
+                    </div>
+                    <h3 class="leistung-title">Fahrdienst zur Rehabilitation</h3>
+                    <p class="leistung-text">Mit unseren Fahrten zur Rehabilitation bieten wir Ihnen die größte und modernste Flotte in Frankfurt. Kompetent und flexibel im hessischen Ballungsraum.</p>
+                </div>
+                <div class="leistung-card">
+                    <div class="leistung-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="leistung-title">Fahrdienst Chemotherapie</h3>
+                    <p class="leistung-text">Unser speziell ausgebildeter Fahrdienst holt Sie an der Haustür ab und bringt Sie sicher zu Ihrer Chemotherapie. Sensibler Umgang mit den Fahrgästen ist für uns selbstverständlich.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Taxi Bestellen Section -->
+    <section class="bestellen" id="bestellen">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Fahrt buchen</h2>
+                <p class="section-subtitle">Schnell und unkompliziert Ihre Fahrt buchen</p>
+            </div>
+            <div class="bestellen-grid">
+                <div class="bestellen-form-wrapper">
+                    <form class="bestellen-form" id="fahrtForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Name *</label>
+                                <input type="text" id="name" name="name" required placeholder="Ihr vollständiger Name">
+                            </div>
+                            <div class="form-group">
+                                <label for="telefon">Telefon *</label>
+                                <input type="tel" id="telefon" name="telefon" required placeholder="Ihre Telefonnummer">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="abholadresse">Abholadresse *</label>
+                            <div class="input-with-button">
+                                <input type="text" id="abholadresse" name="abholadresse" required placeholder="Wo sollen wir Sie abholen?">
+                                <button type="button" class="gps-btn" id="gpsBtn" title="Meinen Standort verwenden">
+                                    <i class="fas fa-location-arrow"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="zieladresse">Zieladresse *</label>
+                            <input type="text" id="zieladresse" name="zieladresse" required placeholder="Wohin dürfen wir Sie bringen?">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="datum">Datum *</label>
+                                <input type="date" id="datum" name="datum" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="uhrzeit">Uhrzeit *</label>
+                                <input type="time" id="uhrzeit" name="uhrzeit" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="mitteilung">Mitteilung</label>
+                            <textarea id="mitteilung" name="mitteilung" rows="3" placeholder="Besondere Wünsche oder Hinweise..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large btn-full">
+                            <i class="fas fa-paper-plane"></i> Jetzt bestellen
+                        </button>
+                    </form>
+                </div>
+                <div class="bestellen-info">
+                    <div class="info-card">
+                        <h3><i class="fas fa-phone-alt"></i> Direkt anrufen</h3>
+                        <a href="tel:06995109511" class="phone-large">069 95 10 95 11</a>
+                        <p class="availability">24/7 erreichbar - auch an Sonn- und Feiertagen</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fab fa-whatsapp"></i> WhatsApp</h3>
+                        <a href="https://wa.me/496995109511" class="whatsapp-link">
+                            <i class="fab fa-whatsapp"></i> Nachricht schreiben
+                        </a>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fas fa-envelope"></i> E-Mail</h3>
+                        <a href="mailto:info@fahrdienst-rumpf.de">info@fahrdienst-rumpf.de</a>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fas fa-map-marker-alt"></i> Adresse</h3>
+                        <p>AMM Transfer GmbH<br>Bornheimer Landwehr 36<br>60385 Frankfurt am Main</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Einsatzgebiet Section -->
+    <section class="einsatzgebiet" id="einsatzgebiet">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Unser Einsatzgebiet</h2>
+                <p class="section-subtitle">Wir sind in ganz Frankfurt und Umgebung für Sie unterwegs</p>
+            </div>
+            <div class="einsatzgebiet-grid">
+                <div class="karte-wrapper">
+                    <div id="map"></div>
+                </div>
+                <div class="stadtteile-wrapper">
+                    <h3>Frankfurter Stadtteile</h3>
+                    <div class="stadtteile-chips" id="stadtteileChips">
+                        <!-- Chips werden per JavaScript generiert -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Über Uns Section -->
+    <section class="ueber-uns" id="ueber-uns">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Über uns</h2>
+                <p class="section-subtitle">Frankfurts größter Rollstuhlfahrdienst seit 1999</p>
+            </div>
+            <div class="ueber-uns-grid">
+                <div class="ueber-uns-content">
+                    <p class="lead">Den Fahrdienst Rumpf gibt es seit 1999 in unserer Stadt am Main. Wir von der A.M.M. Transfer GmbH sind ein erfahrener Frankfurter Betrieb, der den Rolli-Fahrdienst vor einigen Jahren übernommen hat.</p>
+                    <p>Mit der größten barrierefreien Fahrzeugflotte in Frankfurt sichern wir Ihnen maximale Verfügbarkeit. Unsere Fahrzeuge bieten den Komfort, den Sie verdienen – sauber, gepflegt und technisch einwandfrei.</p>
+                    <p>Wir fahren für Stiftungen, Airlines, Privatpersonen und auch im Auftrag der Stadt Frankfurt am Main. Der städtische Beförderungsdienst ist angesiedelt im Jugend- und Sozialamt.</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h4>Wir sind Profis!</h4>
+                            <p>Unsere Fahrer werden mehrere Wochen intensiv auf den Umgang mit Menschen mit eingeschränkter Mobilität vorbereitet.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h4>Zuverlässig & Pünktlich</h4>
+                            <p>Auch an "kritischen" Tagen mit hohem Verkehrsaufkommen können sich unsere Fahrgäste auf ein hohes Maß an Pünktlichkeit verlassen.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h4>Wir sind flexibel</h4>
+                            <p>Wenn es kurzfristig Fahrwünsche gibt, reagieren wir meist positiv. Auch nachts, sonntags und an Feiertagen.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ueber-uns-image">
+                    <img src="images/ueber-uns.jpg" alt="Fahrdienst Rumpf Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fahrerprofile Section -->
+    <section class="fahrer" id="fahrer">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Unser Team</h2>
+                <p class="section-subtitle">Lernen Sie unsere erfahrenen Fahrer kennen</p>
+            </div>
+            <div class="fahrer-slider-wrapper">
+                <button class="slider-arrow slider-prev" id="fahrerPrev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="fahrer-slider" id="fahrerSlider">
+                    <div class="fahrer-card">
+                        <div class="fahrer-bild">
+                            <img src="images/fahrer-1.jpg" alt="Fahrer 1">
+                        </div>
+                        <h3 class="fahrer-name">Michael Schmidt</h3>
+                        <p class="fahrer-info">8 Jahre Erfahrung<br>Sprachen: Deutsch, Englisch</p>
+                    </div>
+                    <div class="fahrer-card">
+                        <div class="fahrer-bild">
+                            <img src="images/fahrer-2.jpg" alt="Fahrer 2">
+                        </div>
+                        <h3 class="fahrer-name">Andreas Müller</h3>
+                        <p class="fahrer-info">12 Jahre Erfahrung<br>Sprachen: Deutsch</p>
+                    </div>
+                    <div class="fahrer-card">
+                        <div class="fahrer-bild">
+                            <img src="images/fahrer-3.jpg" alt="Fahrer 3">
+                        </div>
+                        <h3 class="fahrer-name">Thomas Weber</h3>
+                        <p class="fahrer-info">5 Jahre Erfahrung<br>Sprachen: Deutsch, Türkisch</p>
+                    </div>
+                    <div class="fahrer-card">
+                        <div class="fahrer-bild">
+                            <img src="images/fahrer-4.jpg" alt="Fahrer 4">
+                        </div>
+                        <h3 class="fahrer-name">Stefan Klein</h3>
+                        <p class="fahrer-info">15 Jahre Erfahrung<br>Sprachen: Deutsch, Englisch</p>
+                    </div>
+                    <div class="fahrer-card">
+                        <div class="fahrer-bild">
+                            <img src="images/fahrer-5.jpg" alt="Fahrer 5">
+                        </div>
+                        <h3 class="fahrer-name">Klaus Bauer</h3>
+                        <p class="fahrer-info">7 Jahre Erfahrung<br>Sprachen: Deutsch, Russisch</p>
+                    </div>
+                    <div class="fahrer-card">
+                        <div class="fahrer-bild">
+                            <img src="images/fahrer-6.jpg" alt="Fahrer 6">
+                        </div>
+                        <h3 class="fahrer-name">Peter Hoffmann</h3>
+                        <p class="fahrer-info">10 Jahre Erfahrung<br>Sprachen: Deutsch</p>
+                    </div>
+                </div>
+                <button class="slider-arrow slider-next" id="fahrerNext">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="slider-dots" id="fahrerDots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kundenbewertungen Section -->
+    <section class="bewertungen" id="bewertungen">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Das sagen unsere Kunden</h2>
+                <p class="section-subtitle">Echte Bewertungen von zufriedenen Fahrgästen</p>
+            </div>
+            <div class="bewertungen-grid">
+                <div class="bewertung-card">
+                    <div class="bewertung-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="bewertung-text">"Zunächst einen herzlichen Glückwunsch zu ihrem Team! Sie haben mich fast 11 Monaten zur Physiotherapie gefahren. Die Fahrer waren immer pünktlich, hilfsbereit, freundlich und nett."</p>
+                    <p class="bewertung-autor">- H.S.</p>
+                </div>
+                <div class="bewertung-card">
+                    <div class="bewertung-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="bewertung-text">"Besonders schätze ich das unkomplizierte Verhalten bei gesundheitsbedingten Absagen von Terminen. Es ist beruhigend zu wissen, dass man sich auf Ihr Team verlassen kann."</p>
+                    <p class="bewertung-autor">- Maria K.</p>
+                </div>
+                <div class="bewertung-card">
+                    <div class="bewertung-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="bewertung-text">"Vielen Dank für Ihren hervorragenden Service! Die Kontakte mit den Disponenten waren immer komplikationslos und haben zu pragmatischen Lösungen geführt."</p>
+                    <p class="bewertung-autor">- Wolfgang B.</p>
+                </div>
+            </div>
+            <div class="bewertung-gesamt">
+                <div class="gesamt-rating">
+                    <span class="gesamt-stars">4.6</span>
+                    <div class="gesamt-stars-icons">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span class="gesamt-text">Basierend auf 35 Bewertungen</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kostenübernahme Section -->
+    <section class="kostenuebernahme" id="kostenuebernahme">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Beratung und Unterstützung bei der Kostenübernahme</h2>
+                <p class="section-subtitle">Wir kümmern uns um die Abrechnung mit Ihrem Kostenträger</p>
+            </div>
+            <div class="kostenuebernahme-content">
+                <div class="kostenuebernahme-text">
+                    <p>Wir rechnen für Sie bequem mit der Stadt Frankfurt, Ihren Krankenkassen, Rentenversicherungen, den zuständigen Schulen, Landeswohlfahrtsverbänden und weiteren Trägern ab. Dabei bleibt der Service für Sie komplett kostenfrei.</p>
+                    <p>Gesetzliche Krankenkassen erstatten normalerweise einen Teil der Fahrtkosten für ambulante Behandlungen. Voraussetzung dafür ist ein ärztliches Attest. Wenn Sie möchten, kümmern wir uns um alle Formalitäten.</p>
+                </div>
+                <div class="kostenuebernahme-links">
+                    <h3>Nützliche Links</h3>
+                    <a href="https://shorturl.at/Aale0" target="_blank" class="kosten-link">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>Städtische Hilfen zur Mobilitätsförderung</span>
+                    </a>
+                    <a href="#" class="kosten-link">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Informationen zur Kostenübernahme (PDF)</span>
+                    </a>
+                    <a href="#" class="kosten-link">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Antrag auf Fahrtkostenerstattung</span>
+                    </a>
+                </div>
+            </div>
+            <div class="info-box">
+                <i class="fas fa-info-circle"></i>
+                <p><strong>Hinweis:</strong> Die Kostenübernahme muss vorher bei der Krankenversicherung beantragt und genehmigt werden. Wir beraten Sie gerne und übernehmen die Abwicklung für Sie.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="kontakt">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <img src="images/logo.png" alt="Fahrdienst Rumpf Logo" class="footer-logo">
+                    <p>Ihr barrierefreier Fahrdienst in Frankfurt am Main seit 1999. Zuverlässig, pünktlich und komfortabel.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/Fahrdienst.Rumpf/" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.youtube.com/channel/UCprQcrseEuQLQmx0eutMAnQ" target="_blank" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.instagram.com/fahrdienst_rumpf/?hl=de" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Schnelllinks</h4>
+                    <ul class="footer-links">
+                        <li><a href="#start">Start</a></li>
+                        <li><a href="#leistungen">Leistungen</a></li>
+                        <li><a href="#bestellen">Fahrt buchen</a></li>
+                        <li><a href="#einsatzgebiet">Einsatzgebiet</a></li>
+                        <li><a href="#ueber-uns">Über uns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Leistungen</h4>
+                    <ul class="footer-links">
+                        <li><a href="#leistungen">Rollstuhlfahrten</a></li>
+                        <li><a href="#leistungen">Serienfahrten</a></li>
+                        <li><a href="#leistungen">Ausflugsfahrten</a></li>
+                        <li><a href="#leistungen">Treppensteighilfen</a></li>
+                        <li><a href="#leistungen">Fahrdienst zur Rehabilitation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-contact">
+                    <h4>Kontakt</h4>
+                    <p><i class="fas fa-building"></i> AMM Transfer GmbH</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Bornheimer Landwehr 36<br>60385 Frankfurt am Main</p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:06995109511">069 95 10 95 11</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:info@fahrdienst-rumpf.de">info@fahrdienst-rumpf.de</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Fahrdienst Rumpf - AMM Transfer GmbH. Alle Rechte vorbehalten.</p>
+                <div class="footer-legal">
+                    <a href="#">Impressum</a>
+                    <a href="#">Datenschutz</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <div class="floating-buttons">
+        <a href="https://wa.me/496995109511" class="floating-btn whatsapp-btn" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+            <span class="tooltip">WhatsApp</span>
+        </a>
+        <a href="tel:06995109511" class="floating-btn phone-btn" aria-label="Anrufen">
+            <i class="fas fa-phone"></i>
+            <span class="tooltip">Anrufen</span>
+        </a>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+</html>
